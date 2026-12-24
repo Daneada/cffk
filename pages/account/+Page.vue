@@ -48,9 +48,7 @@
           </div>
         </VeeForm>
 
-        <Separator />
-
-        <VeeForm class="flex flex-col gap-4 px-6 py-6" :validation-schema="toTypedSchema(emailSchema)" :initial-values="emailInitialValues" novalidate @submit="submitEmailChange">
+        <VeeForm v-if="false" class="flex flex-col gap-4 px-6 py-6" :validation-schema="toTypedSchema(emailSchema)" :initial-values="emailInitialValues" novalidate @submit="submitEmailChange">
           <div class="flex flex-col gap-1">
             <h3 class="text-base font-semibold tracking-normal">{{ messages.account.email.title }}</h3>
             <p class="text-sm text-muted-foreground">{{ messages.account.email.description }}</p>
@@ -87,7 +85,7 @@
         </VeeForm>
       </Card>
 
-      <Card>
+      <Card v-if="false">
         <CardHeader>
           <div class="flex flex-wrap items-start justify-between gap-4">
             <div>
@@ -135,7 +133,7 @@
       </Card>
     </section>
 
-    <Dialog :open="editorOpen" @update:open="onEditorOpenChange">
+    <Dialog v-if="false" :open="editorOpen" @update:open="onEditorOpenChange">
       <DialogContent :close-label="messages.common.close" class="grid max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-2xl grid-rows-[auto_minmax(0,1fr)] overflow-hidden p-0">
         <DialogHeader class="border-b px-6 py-5 pr-14">
           <DialogTitle>{{ editingAddress ? messages.account.addresses.editTitle : messages.account.addresses.createTitle }}</DialogTitle>
@@ -165,7 +163,7 @@
       </DialogContent>
     </Dialog>
 
-    <Dialog :open="deleteOpen" @update:open="onDeleteOpenChange">
+    <Dialog v-if="false" :open="deleteOpen" @update:open="onDeleteOpenChange">
       <DialogContent :close-label="messages.common.close" class="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{{ messages.account.addresses.deleteTitle }}</DialogTitle>
