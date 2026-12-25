@@ -46,29 +46,6 @@
         </div>
         <div v-if="topCategories.length" class="flex max-w-full gap-2 overflow-x-auto pb-1 sm:justify-end" :aria-label="messages.storefront.categories">
           <Button class="shrink-0 cursor-pointer" size="sm" :variant="selectedCategory === null ? 'default' : 'outline'" @click="selectCategory(null)">{{ messages.storefront.all }}</Button>
-          <template v-for="category in topCategories" :key="category.id">
-            <DropdownMenu v-if="childrenOf(category).length">
-              <DropdownMenuTrigger as-child>
-                <Button class="shrink-0 cursor-pointer" size="sm" :variant="isCategoryActive(category) ? 'default' : 'outline'">
-                  {{ selectedChildLabel(category) }}
-                  <ChevronDownIcon />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" class="w-52">
-                <DropdownMenuLabel>{{ categoryLabel(category) }}</DropdownMenuLabel>
-                <DropdownMenuItem class="cursor-pointer" @select="selectCategory(category.id)">
-                  {{ messages.storefront.all }}
-                  <CheckIcon v-if="selectedCategory === category.id" class="ml-auto" />
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem v-for="child in childrenOf(category)" :key="child.id" class="cursor-pointer" @select="selectCategory(child.id)">
-                  {{ categoryLabel(child) }}
-                  <CheckIcon v-if="selectedCategory === child.id" class="ml-auto" />
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <Button v-else class="shrink-0 cursor-pointer" size="sm" :variant="selectedCategory === category.id ? 'default' : 'outline'" @click="selectCategory(category.id)">{{ categoryLabel(category) }}</Button>
-          </template>
         </div>
       </div>
 
@@ -77,7 +54,6 @@
           <a :href="`/product/${product.slug}`" class="block">
             <div class="relative aspect-4/3 overflow-hidden bg-muted">
               <img :src="product.coverImage || defaultProductImage" :alt="productName(product)" class="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
-              <Badge variant="secondary" class="absolute left-2 top-2 bg-background/90 text-xs backdrop-blur">{{ productCategoryName(product) || messages.storefront.products }}</Badge>
             </div>
             <div class="flex min-h-28 flex-col p-3">
               <h3 class="line-clamp-2 text-sm font-semibold tracking-normal">{{ productName(product) }}</h3>
