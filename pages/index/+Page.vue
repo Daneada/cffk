@@ -44,8 +44,9 @@
           <h2 class="text-xl font-semibold tracking-normal">{{ messages.storefront.products }}</h2>
           <p class="mt-1 text-sm text-muted-foreground">{{ query ? t(messages.storefront.relatedProducts, { count: visibleProducts.length }) : messages.storefront.fallbackSubtitle }}</p>
         </div>
-        <div v-if="topCategories.length" class="flex max-w-full gap-2 overflow-x-auto pb-1 sm:justify-end" :aria-label="messages.storefront.categories">
-          <Button class="shrink-0 cursor-pointer" size="sm" :variant="selectedCategory === null ? 'default' : 'outline'" @click="selectCategory(null)">{{ messages.storefront.all }}</Button>
+        <div v-if="topCategories.length" class="flex max-w-full gap-2 overflow-x-auto pb-1" :aria-label="messages.storefront.categories">
+          <Button class="shrink-0 cursor-pointer rounded-full border-blue-500 text-blue-600 hover:bg-blue-50" size="sm" :variant="selectedCategory === null ? 'default' : 'outline'" :class="selectedCategory === null ? 'bg-blue-500 text-white hover:bg-blue-600' : ''" @click="selectCategory(null)">{{ messages.storefront.all }}</Button>
+          <Button v-for="category in topCategories" :key="category.id" class="shrink-0 cursor-pointer rounded-full border-blue-500 text-blue-600 hover:bg-blue-50" size="sm" :variant="selectedCategory === category.id ? 'default' : 'outline'" :class="selectedCategory === category.id ? 'bg-blue-500 text-white hover:bg-blue-600' : ''" @click="selectCategory(category.id)">{{ categoryLabel(category) }}</Button>
         </div>
       </div>
 
