@@ -1,7 +1,7 @@
 <template>
   <main class="flex min-h-screen flex-col bg-muted/30">
     <header class="fixed inset-x-0 top-0 z-50 border-b bg-background/95 backdrop-blur">
-      <div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-5">
+      <div class="mx-auto flex min-h-16 max-w-5xl items-center justify-between gap-4 px-5">
         <a href="/" class="flex min-w-0 items-center gap-2 font-semibold" @click="onBrandClick">
           <img :src="brandLogoUrl" :alt="`${site.name} Logo`" class="size-9 shrink-0 rounded-md object-contain" />
           <span class="truncate">{{ site.name }}</span>
@@ -13,7 +13,7 @@
     </header>
 
     <section class="border-b bg-background pt-16">
-      <div class="mx-auto grid max-w-6xl gap-5 px-5 py-8 sm:grid-cols-[minmax(0,1fr)_22rem] sm:items-center">
+      <div class="mx-auto grid max-w-5xl gap-5 px-5 py-8 sm:grid-cols-[minmax(0,1fr)_22rem] sm:items-center">
         <div v-if="localizedNotice" class="flex min-w-0 items-center gap-3 text-sm leading-6 text-muted-foreground">
           <div class="flex shrink-0 items-center gap-1.5">
             <InfoIcon class="size-4 shrink-0 text-foreground" />
@@ -38,7 +38,7 @@
       </div>
     </section>
 
-    <section class="mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:py-12">
+    <section class="mx-auto w-full max-w-5xl flex-1 px-5 py-10 sm:py-12">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 class="text-xl font-semibold tracking-normal">{{ messages.storefront.products }}</h2>
@@ -49,7 +49,7 @@
         </div>
       </div>
 
-      <div v-if="visibleProducts.length" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div v-if="visibleProducts.length" class="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <article v-for="product in visibleProducts" :key="product.id" class="group overflow-hidden rounded-lg border bg-card transition-shadow hover:shadow-lg">
           <a :href="`/product/${product.slug}`" class="block">
             <div class="relative aspect-4/3 overflow-hidden bg-muted">
